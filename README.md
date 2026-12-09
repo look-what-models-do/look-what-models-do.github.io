@@ -1,0 +1,51 @@
+# look-what-models-do
+
+> 一句话 prompt 丢给模型，看它能做出什么。
+
+这里收集我让不同模型做的实验：**表格里的 prompt 是当初的原话**，产物是**能直接打开就跑的静态文件**，不依赖构建、不依赖后端。
+
+**▶ 在线玩：<https://look-what-models-do.github.io/>**
+
+## 实验列表
+
+| # | 模型 | 时间 | 原始 prompt | 产物 |
+|:--:|---|---|---|---|
+| 01 | MiniMax M4 | 2026-12-09 | 整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实 | [在线试玩](https://look-what-models-do.github.io/horizon-drive/) · [源码](https://github.com/look-what-models-do/look-what-models-do.github.io/blob/main/horizon-drive/index.html) |
+
+---
+
+## 01 · HORIZON DRIVE — MiniMax M4
+
+![HORIZON DRIVE](horizon-drive/screenshots/race.jpg)
+
+| | |
+|---|---|
+| **模型** | MiniMax M4 |
+| **时间** | 2026-12-09 |
+| **原始 prompt** | 整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实 |
+| **交付形态** | 一个 `index.html`，832 KB，零外部请求（three.js 全量内联），断网也能玩 |
+| **世界** | 8 km × 8 km 高度场地形：雪山、湖泊、林带、村镇、15,729 棵树；7 条互通道路共 40 km（4 km 环湖赛道 / 19 km 外环公路 / 北部山道 / 4 条连接线） |
+| **玩法** | 环湖赛道赛（2 圈 · 5 名 AI 对手）、外环公路长途赛（1 圈 · 19 km）、漂移挑战、自由驾驶 |
+| **物理** | 0–100 km/h 3.31 s、极速 336.6 km/h、100–0 制动 35.6 m；四轮独立载荷与悬挂 |
+| **画面** | 四档画质、83 万–155 万三角形、56–60 fps、昼夜循环、动态天空、TCS / ABS / AWD / 大灯 |
+
+**操作**：`W`/`S` 油门·刹车/倒车 · `A`/`D` 转向 · `空格` 手刹 · `R` 复位到路上 · `C` 视角 · `T` 时间 · `M` 地图 · `Tab` 菜单 / 赛事
+
+| 黄昏 | 世界地图 |
+|---|---|
+| ![黄昏](horizon-drive/screenshots/dusk.jpg) | ![世界地图](horizon-drive/screenshots/map.jpg) |
+
+## 说明
+
+- prompt 是**第一次给出去的原文**，没有事后改写。
+- 产物是**在人类持续参与下收敛的**：初版生成之后还有大量反馈、找 bug、调参数、跑回归测试。所以这里衡量的是「模型 + 一个较真的人类」能做到什么，而不是一次性抽卡的结果。
+- 所有产物都是静态单文件，直接由 GitHub Pages 托管；克隆下来双击 `index.html` 也能玩。
+
+## 仓库结构
+
+```
+look-what-models-do/
+└── horizon-drive/
+    ├── index.html        # 实验 01 的产物（单文件游戏，直接打开）
+    └── screenshots/      # 截图
+```
