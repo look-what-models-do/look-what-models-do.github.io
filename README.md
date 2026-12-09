@@ -8,9 +8,26 @@
 
 ## 实验列表
 
-| # | 模型 | 时间 | 原始 prompt | 产物 |
-|:--:|---|---|---|---|
-| 01 | MiniMax M4 | 2026-12-09 | 整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实 | [在线试玩](https://look-what-models-do.github.io/horizon-drive/) · [源码](https://github.com/look-what-models-do/look-what-models-do.github.io/blob/main/horizon-drive/index.html) |
+<table>
+<thead>
+<tr>
+<th align="center" width="44">#</th>
+<th width="130">模型</th>
+<th width="118">时间</th>
+<th>原始 prompt</th>
+<th width="152">产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">01</td>
+<td>MiniMax&nbsp;M4</td>
+<td>2026&#8209;12&#8209;09</td>
+<td>整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实</td>
+<td><a href="https://look-what-models-do.github.io/horizon-drive/">在线试玩</a> · <a href="https://github.com/look-what-models-do/look-what-models-do.github.io/blob/main/horizon-drive/index.html">源码</a></td>
+</tr>
+</tbody>
+</table>
 
 ---
 
