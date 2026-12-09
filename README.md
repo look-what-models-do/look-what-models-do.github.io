@@ -72,4 +72,4 @@ look-what-models-do/
 
 1. 新建 `<slug>/index.html`，把产物原样放进去（单文件优先，不要构建步骤）。
 2. 在「实验列表」表格里加一行：模型、时间、prompt 原话、两个链接。
-3. push 到 `main`，GitHub Pages 会自动发布到 `https://look-what-models-do.github.io/<slug>/`。
+3. 提 PR 合并到 `main`，GitHub Pages 会自动发布到 `https://look-what-models-do.github.io/<slug>/`。
