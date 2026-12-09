@@ -35,7 +35,7 @@
 
 ![HORIZON DRIVE](horizon-drive/screenshots/race.jpg)
 
-| | |
+| 项目 | 详情 |
 |---|---|
 | **模型** | MiniMax M4 |
 | **时间** | 2026-12-09 |
@@ -66,3 +66,9 @@ look-what-models-do/
     ├── index.html        # 实验 01 的产物（单文件游戏，直接打开）
     └── screenshots/      # 截图
 ```
+
+## 加下一个实验
+
+1. 新建 `<slug>/index.html`，把产物原样放进去（单文件优先，不要构建步骤）。
+2. 在「实验列表」表格里加一行：模型、时间、prompt 原话、两个链接。
+3. push 到 `main`，GitHub Pages 会自动发布到 `https://xingkai98.github.io/look-what-models-do/<slug>/`。
