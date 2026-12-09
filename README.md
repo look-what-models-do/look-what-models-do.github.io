@@ -4,7 +4,7 @@
 
 这里收集我让不同模型做的实验：**表格里的 prompt 是当初的原话**，产物是**能直接打开就跑的静态文件**，不依赖构建、不依赖后端。
 
-**▶ 在线玩：<https://xingkai98.github.io/look-what-models-do/>**
+**▶ 在线玩：<https://look-what-models-do.github.io/>**
 
 ## 实验列表
 
@@ -24,7 +24,7 @@
 <td>MiniMax&nbsp;M4</td>
 <td>2026&#8209;12&#8209;09</td>
 <td>整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实</td>
-<td><a href="https://xingkai98.github.io/look-what-models-do/horizon-drive/">在线试玩</a> · <a href="https://github.com/Xingkai98/look-what-models-do/blob/main/horizon-drive/index.html">源码</a></td>
+<td><a href="https://look-what-models-do.github.io/horizon-drive/">在线试玩</a> · <a href="https://github.com/look-what-models-do/look-what-models-do.github.io/blob/main/horizon-drive/index.html">源码</a></td>
 </tr>
 </tbody>
 </table>
@@ -71,4 +71,4 @@ look-what-models-do/
 
 1. 新建 `<slug>/index.html`，把产物原样放进去（单文件优先，不要构建步骤）。
 2. 在「实验列表」表格里加一行：模型、时间、prompt 原话、两个链接。
-3. push 到 `main`，GitHub Pages 会自动发布到 `https://xingkai98.github.io/look-what-models-do/<slug>/`。
+3. push 到 `main`，GitHub Pages 会自动发布到 `https://look-what-models-do.github.io/<slug>/`。
