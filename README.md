@@ -2,7 +2,7 @@
 
 > 一句话 prompt 丢给模型，看它能做出什么。
 
-这里收集我让不同模型做的实验：**表格里的 prompt 是当初的原话**，产物是**能直接打开就跑的静态文件**，不依赖构建、不依赖后端。
+这里收集我让不同模型做的实验：**表格里的 prompt 是当初的原话**，产物是**模型直接给出的最终文件**（纯前端、无后端）。
 
 **▶ 在线玩：<https://look-what-models-do.github.io/>**
 
@@ -12,7 +12,7 @@
 <thead>
 <tr>
 <th align="center" width="44">#</th>
-<th width="130">模型</th>
+<th width="150">模型</th>
 <th width="118">时间</th>
 <th>原始 prompt</th>
 <th width="152">产物</th>
@@ -25,6 +25,13 @@
 <td>2026&#8209;12&#8209;09</td>
 <td>整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实</td>
 <td><a href="https://look-what-models-do.github.io/horizon-drive/">在线试玩</a> · <a href="https://github.com/look-what-models-do/look-what-models-do.github.io/blob/main/horizon-drive/index.html">源码</a></td>
+</tr>
+<tr>
+<td align="center">02</td>
+<td>DeepSeek&nbsp;V4.1&nbsp;Flash&nbsp;1214</td>
+<td>2026&#8209;12&#8209;15</td>
+<td>整一个 类似 Football Manager 的真实足球模拟游戏，有2D/3D的不同视角，物理真实，球员行为像真实足球赛</td>
+<td><a href="https://look-what-models-do.github.io/touchline/">在线试玩</a> · <a href="https://github.com/look-what-models-do/look-what-models-do.github.io/tree/main/touchline-source">源码</a></td>
 </tr>
 </tbody>
 </table>
@@ -53,23 +60,51 @@
 |---|---|
 | ![黄昏](horizon-drive/screenshots/dusk.jpg) | ![世界地图](horizon-drive/screenshots/map.jpg) |
 
+---
+
+## 02 · TOUCHLINE 边线 — DeepSeek V4.1 Flash 1214
+
+![TOUCHLINE 边线 · 3D 转播](touchline/screenshots/live-3d.jpg)
+
+| 项目 | 详情 |
+|---|---|
+| **模型** | DeepSeek V4.1 Flash 1214 |
+| **时间** | 2026-12-15 |
+| **原始 prompt** | 整一个 类似 Football Manager 的真实足球模拟游戏，有2D/3D的不同视角，物理真实，球员行为像真实足球赛 |
+| **人工修改** | 无。产物就是模型输出的最终文件 |
+| **交付形态** | Vite + React + TypeScript + three.js 纯前端工程，无后端；构建产物是纯静态站点，GitHub Actions 自动构建并发布到 Pages，存档在 `localStorage` |
+| **生成过程** | 单条 prompt、一个会话；会话日志里只有这一条用户消息，384 步、463 次工具调用，用时约 1 小时 45 分 |
+| **经理层** | 12 家虚构俱乐部、286 名球员、13 项能力、6 套阵型、22 轮双循环；转会、训练、收件箱、董事会、赛季滚动 |
+| **比赛引擎** | 90 Hz 固定步长（1/90 s）实时物理 + 22 名 AI 球员：0.43 kg 足球，重力、空气阻力、马格努斯效应、地面摩擦；越位、犯规、黄红牌、角球、点球、换人、补时 |
+| **视角** | 3D 转播 / 3D 战术 / 3D 自由 + 2D 全场 / 2D 跟随，比赛中随时切换；1×/2×/4×/8× 与暂停 |
+| **自测** | 34/34 单元测试；经营 92、实时比赛 53、赛季 44、视觉 27 项端到端检查全部通过（1280×720 与 1440×900 各一遍）；17 场引擎基准场均 2.47 球 |
+
+**在线玩**：<https://look-what-models-do.github.io/touchline/> · **源码**：<https://github.com/look-what-models-do/look-what-models-do.github.io/tree/main/touchline-source>
+
+**操作**：`Space` 暂停/继续 · `1`–`4` 切换 1×/2×/4×/8× · 底部控制条切换 3D 转播 / 3D 战术 / 3D 自由 / 2D 全场 / 2D 跟随 与 战术 / 换人 · `Esc` 关闭浮层
+
+| 2D 战术板 | 俱乐部总览 | 战术与首发 |
+|---|---|---|
+| ![2D 战术板](touchline/screenshots/live-2d.jpg) | ![俱乐部总览](touchline/screenshots/dashboard.jpg) | ![战术与首发](touchline/screenshots/tactics.jpg) |
+
 ## 说明
 
 - prompt 是**第一次给出去的原文**，没有事后改写。
 - 产物是**模型的原样输出**：我只给了那一句 prompt，代码一行没改、参数一个没调。所以这里衡量的是模型在**一句话需求**下直接能做出什么。
-- 所有产物都是静态单文件，直接由 GitHub Pages 托管；克隆下来双击 `index.html` 也能玩。
+- 所有产物都是纯静态站点，直接由 GitHub Pages 托管；01 是单文件，克隆下来双击 `index.html` 也能玩；02 是完整前端工程，`npm run build` 之后同样是纯静态站点。
 
 ## 仓库结构
 
 ```
 look-what-models-do/
-└── horizon-drive/
-    ├── index.html        # 实验 01 的产物（单文件游戏，直接打开）
-    └── screenshots/      # 截图
+├── horizon-drive/        # 实验 01 产物：单文件游戏 + 截图
+└── touchline/
+    └── screenshots/      # 实验 02 截图（源码与构建都在本仓 touchline-source/）
 ```
 
 ## 加下一个实验
 
-1. 新建 `<slug>/index.html`，把产物原样放进去（单文件优先，不要构建步骤）。
-2. 在「实验列表」表格里加一行：模型、时间、prompt 原话、两个链接。
-3. 提 PR 合并到 `main`，GitHub Pages 会自动发布到 `https://look-what-models-do.github.io/<slug>/`。
+1. 单文件产物：新建 `<slug>/index.html`，把产物原样放进去。
+2. 需要构建的工程（如实验 02）：单开一个公开仓并部署 Pages，这里只放链接和截图。
+3. 在「实验列表」表格里加一行：模型、时间、prompt 原话、两个链接。
+4. 提 PR 合并到 `main`，GitHub Pages 会自动发布到 `https://look-what-models-do.github.io/<slug>/`。
