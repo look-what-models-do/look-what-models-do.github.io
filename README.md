@@ -64,7 +64,7 @@
 
 ## 02 · TOUCHLINE 边线 — DeepSeek V4.1 Flash 1214
 
-![TOUCHLINE 边线 · 3D 转播](touchline/screenshots/live-3d.jpg)
+![TOUCHLINE 边线 · 3D 转播](touchline-shots/live-3d.jpg)
 
 | 项目 | 详情 |
 |---|---|
@@ -85,7 +85,7 @@
 
 | 2D 战术板 | 俱乐部总览 | 战术与首发 |
 |---|---|---|
-| ![2D 战术板](touchline/screenshots/live-2d.jpg) | ![俱乐部总览](touchline/screenshots/dashboard.jpg) | ![战术与首发](touchline/screenshots/tactics.jpg) |
+| ![2D 战术板](touchline-shots/live-2d.jpg) | ![俱乐部总览](touchline-shots/dashboard.jpg) | ![战术与首发](touchline-shots/tactics.jpg) |
 
 ## 说明
 
@@ -98,8 +98,7 @@
 ```
 look-what-models-do/
 ├── horizon-drive/        # 实验 01 产物：单文件游戏 + 截图
-└── touchline/
-    └── screenshots/      # 实验 02 截图（源码与构建都在本仓 touchline-source/）
+└── touchline-shots/     # 实验 02 截图（源码与构建都在本仓 touchline-source/）
 ```
 
 ## 加下一个实验
