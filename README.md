@@ -71,7 +71,7 @@
 | **模型** | DeepSeek V4.1 Flash 1214 |
 | **时间** | 2026-12-15 |
 | **原始 prompt** | 整一个 类似 Football Manager 的真实足球模拟游戏，有2D/3D的不同视角，物理真实，球员行为像真实足球赛 |
-| **人工修改** | 无。产物就是模型输出的最终文件 |
+| **人工修改** | 无。`src/`、`tests/`、`docs/`、README 均为模型输出原样；托管时只做了两处部署改动：新增 `.github/workflows/deploy.yml`，并把 `package.json` 中 `lucide-react` 的版本声明对齐到 lockfile 实际安装的 1.91.0（否则 `npm ci` 报错） |
 | **交付形态** | Vite + React + TypeScript + three.js 纯前端工程，无后端；构建产物是纯静态站点，GitHub Actions 自动构建并发布到 Pages，存档在 `localStorage` |
 | **生成过程** | 单条 prompt、一个会话；会话日志里只有这一条用户消息，384 步、463 次工具调用，用时约 1 小时 45 分 |
 | **经理层** | 12 家虚构俱乐部、286 名球员、13 项能力、6 套阵型、22 轮双循环；转会、训练、收件箱、董事会、赛季滚动 |
