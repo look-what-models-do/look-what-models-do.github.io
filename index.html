@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>look what models do — 一句话 prompt，看模型能做出什么</title>
+  <meta name="description" content="把一句话 prompt 丢给模型，看它能做出什么。两个已上线实验：HORIZON DRIVE 3D 开放世界赛车与 TOUCHLINE 足球经理模拟。模型原样输出，纯静态站点。">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:title" content="look what models do — 一句话 prompt，看模型能做出什么">
+  <meta property="og:description" content="模型在一条 prompt 下直接能做出什么？两个可在线试玩的实验。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://look-what-models-do.github.io/">
+  <meta property="og:image" content="https://look-what-models-do.github.io/horizon-drive/screenshots/race.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Cpath d='M14 44V20h5.5v19H31v5H14zm21 0V20h5.5v14.2L52 20h7L45.5 33.6 59 44h-7.2L40.5 34.7V44H35z' fill='%23c8f65a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#experiments">跳到实验列表</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="look what models do 首页">
+        <span class="brand-mark" aria-hidden="true">LW<span>/</span>MD</span>
+        <span class="brand-text">look what models do</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#exp-01" data-nav>01 · HORIZON DRIVE</a>
+        <a href="#exp-02" data-nav>02 · TOUCHLINE</a>
+        <a href="#rules" data-nav>规则</a>
+        <a class="nav-gh" href="https://github.com/look-what-models-do" target="_blank" rel="noopener">
+          GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="pulse" aria-hidden="true"></span>
+            EXPERIMENT LOG · 2026
+            <span class="eyebrow-sep">/</span>
+            模型能力实测
+          </p>
+          <h1 class="hero-title reveal" id="hero-title" style="--d:.06s">
+            一句话 prompt，<br>
+            <span class="grad-text">看模型能做出什么。</span>
+          </h1>
+          <p class="hero-lead reveal" style="--d:.12s">
+            表格里的 prompt 是当初的<strong>原话</strong>，产物是<strong>模型直接给出的最终文件</strong>。
+            没有事后改写，没有反复调参，没有人工补代码 —— 纯前端、无后端，打开就能玩。
+          </p>
+          <div class="hero-cta reveal" style="--d:.18s">
+            <a class="btn btn-primary" href="#exp-02">
+              开始探索
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/look-what-models-do" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.15c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              查看 GitHub
+            </a>
+          </div>
+          <dl class="hero-stats reveal" style="--d:.24s">
+            <div>
+              <dt>已上线实验</dt>
+              <dd><span data-count="2">2</span></dd>
+            </div>
+            <div>
+              <dt>每个实验的 prompt</dt>
+              <dd><span data-count="1">1</span><small>句</small></dd>
+            </div>
+            <div>
+              <dt>核心代码人工改动</dt>
+              <dd><span data-count="0">0</span><small>行</small></dd>
+            </div>
+            <div>
+              <dt>后端服务</dt>
+              <dd><span data-count="0">0</span><small>个</small></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-stage reveal" style="--d:.15s" aria-label="实验截图预览">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <figure class="stage-card stage-card--back stage-card--left" data-parallax="0.5">
+            <img src="horizon-drive/screenshots/dusk.jpg" alt="HORIZON DRIVE 黄昏公路画面" width="1280" height="720">
+            <figcaption><span class="dot dot--amber"></span>01 · HORIZON DRIVE</figcaption>
+          </figure>
+          <figure class="stage-card stage-card--back stage-card--right" data-parallax="0.8">
+            <img src="touchline-shots/tactics.jpg" alt="TOUCHLINE 战术与首发界面" width="1440" height="900">
+            <figcaption><span class="dot dot--lime"></span>02 · TOUCHLINE</figcaption>
+          </figure>
+          <figure class="stage-card stage-card--front" data-parallax="1.2">
+            <img src="touchline-shots/live-3d.jpg" alt="TOUCHLINE 3D 转播比赛画面" width="1440" height="900">
+            <figcaption><span class="dot dot--lime"></span>02 · TOUCHLINE · LIVE</figcaption>
+          </figure>
+          <div class="stage-chip stage-chip--play">
+            <span class="pulse"></span> 在线可玩
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>ONE-SENTENCE PROMPT</span><i>✦</i>
+          <span>ZERO HUMAN EDITS</span><i>✦</i>
+          <span>PURE STATIC SITES</span><i>✦</i>
+          <span>PLAYABLE IN BROWSER</span><i>✦</i>
+          <span>NO BACKEND</span><i>✦</i>
+          <span>LOOK WHAT MODELS DO</span><i>✦</i>
+          <span>ONE-SENTENCE PROMPT</span><i>✦</i>
+          <span>ZERO HUMAN EDITS</span><i>✦</i>
+          <span>PURE STATIC SITES</span><i>✦</i>
+          <span>PLAYABLE IN BROWSER</span><i>✦</i>
+          <span>NO BACKEND</span><i>✦</i>
+          <span>LOOK WHAT MODELS DO</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIMENTS ============ -->
+    <section class="section" id="experiments" aria-labelledby="experiments-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">THE EXPERIMENTS</p>
+            <h2 class="section-title" id="experiments-title">实验列表</h2>
+          </div>
+          <p class="section-sub">每个实验都只有一条 prompt。点开截图看细节，或者直接进入在线试玩。</p>
+        </div>
+
+        <!-- EXP 01 -->
+        <article class="exp exp--horizon reveal" id="exp-01" style="--accent:#ff6a4d; --accent-2:#3fd8ff;">
+          <div class="exp-info">
+            <div class="exp-topline">
+              <span class="exp-index">01</span>
+              <span class="exp-model">MiniMax M4</span>
+              <span class="exp-date">2026-12-09</span>
+            </div>
+            <h3 class="exp-title">HORIZON DRIVE</h3>
+            <p class="exp-tagline">地平线式开放世界 3D 赛车，一个 HTML 文件装下 64 km² 世界。</p>
+
+            <div class="prompt-box">
+              <div class="prompt-head">
+                <span class="prompt-label">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+                  原始 prompt · 未改一字
+                </span>
+                <button class="copy-btn" type="button" data-copy="整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实" aria-label="复制 HORIZON DRIVE 的 prompt">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <blockquote>整一个纯html网页，类似地平线的开放地图 3D赛车游戏，超高画质，物理真实</blockquote>
+            </div>
+
+            <p class="exp-desc">一个 <code>index.html</code>，832 KB，零外部请求（three.js 全量内联），断网也能玩。8 km × 8 km 高度场地形，7 条互通道路全长 40 km。</p>
+
+            <ul class="fact-grid" aria-label="实验亮点">
+              <li>
+                <span class="fact-k">世界</span>
+                <span class="fact-v">雪山、湖泊、村镇与 15,729 棵树</span>
+              </li>
+              <li>
+                <span class="fact-k">玩法</span>
+                <span class="fact-v">环湖赛道 / 19 km 公路长途 / 漂移 / 自由驾驶</span>
+              </li>
+              <li>
+                <span class="fact-k">物理</span>
+                <span class="fact-v">0–100 3.31 s · 极速 336.6 km/h · 四轮独立悬挂</span>
+              </li>
+              <li>
+                <span class="fact-k">画面</span>
+                <span class="fact-v">83 万–155 万三角形 · 56–60 fps · 昼夜循环</span>
+              </li>
+            </ul>
+
+            <div class="controls" aria-label="操作说明">
+              <span class="controls-label">操作</span>
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 驾驶
+              <kbd>Space</kbd> 手刹
+              <kbd>C</kbd> 视角
+              <kbd>T</kbd> 时间
+              <kbd>M</kbd> 地图
+              <kbd>Tab</kbd> 菜单
+            </div>
+
+            <div class="exp-actions">
+              <a class="btn btn-accent" href="https://look-what-models-do.github.io/horizon-drive/" target="_blank" rel="noopener">
+                在线试玩
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/look-what-models-do/look-what-models-do.github.io/blob/main/horizon-drive/index.html" target="_blank" rel="noopener">
+                查看源码
+              </a>
+            </div>
+          </div>
+
+          <div class="exp-visual">
+            <div class="gallery" data-gallery>
+              <div class="gallery-frame">
+                <img class="gallery-img" src="horizon-drive/screenshots/race.jpg" alt="HORIZON DRIVE 环湖赛道" width="1280" height="720" data-gallery-main>
+                <button class="gallery-expand" type="button" data-lightbox-open aria-label="放大查看截图">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </button>
+                <span class="gallery-badge">环湖赛道 · 2 圈 · 5 名 AI 对手</span>
+              </div>
+              <div class="gallery-thumbs" role="tablist" aria-label="HORIZON DRIVE 截图">
+                <button class="gallery-thumb is-active" type="button" role="tab" aria-selected="true" data-src="horizon-drive/screenshots/race.jpg" data-alt="HORIZON DRIVE 环湖赛道" data-caption="环湖赛道 · 2 圈 · 5 名 AI 对手">
+                  <img src="horizon-drive/screenshots/race.jpg" alt="" loading="lazy">
+                  <span>环湖赛道</span>
+                </button>
+                <button class="gallery-thumb" type="button" role="tab" aria-selected="false" data-src="horizon-drive/screenshots/dusk.jpg" data-alt="HORIZON DRIVE 黄昏公路" data-caption="黄昏 · 动态天空与昼夜循环">
+                  <img src="horizon-drive/screenshots/dusk.jpg" alt="" loading="lazy">
+                  <span>黄昏公路</span>
+                </button>
+                <button class="gallery-thumb" type="button" role="tab" aria-selected="false" data-src="horizon-drive/screenshots/map.jpg" data-alt="HORIZON DRIVE 世界地图" data-caption="世界地图 · 7 条互通道路共 40 km">
+                  <img src="horizon-drive/screenshots/map.jpg" alt="" loading="lazy">
+                  <span>世界地图</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 02 -->
+        <article class="exp exp--touchline reveal" id="exp-02" style="--accent:#c8f65a; --accent-2:#4ade80;">
+          <div class="exp-info">
+            <div class="exp-topline">
+              <span class="exp-index">02</span>
+              <span class="exp-model">DeepSeek V4.1 Flash 1214</span>
+              <span class="exp-date">2026-12-15</span>
+            </div>
+            <h3 class="exp-title">TOUCHLINE <em>边线</em></h3>
+            <p class="exp-tagline">像 Football Manager 一样的真实足球模拟：经营、战术与 90 Hz 物理比赛引擎。</p>
+
+            <div class="prompt-box">
+              <div class="prompt-head">
+                <span class="prompt-label">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+                  原始 prompt · 未改一字
+                </span>
+                <button class="copy-btn" type="button" data-copy="整一个 类似 Football Manager 的真实足球模拟游戏，有2D/3D的不同视角，物理真实，球员行为像真实足球赛" aria-label="复制 TOUCHLINE 的 prompt">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <blockquote>整一个 类似 Football Manager 的真实足球模拟游戏，有2D/3D的不同视角，物理真实，球员行为像真实足球赛</blockquote>
+            </div>
+
+            <p class="exp-desc">Vite + React + TypeScript + three.js 纯前端工程，<code>localStorage</code> 存档。单条 prompt、一个会话：384 步、463 次工具调用，用时约 1 小时 45 分。托管时只新增了部署工作流并对齐了一处依赖版本声明，<code>src/</code>、<code>tests/</code>、<code>docs/</code> 均为模型原样输出。</p>
+
+            <ul class="fact-grid" aria-label="实验亮点">
+              <li>
+                <span class="fact-k">经理层</span>
+                <span class="fact-v">12 家俱乐部 · 286 名球员 · 6 套阵型 · 22 轮双循环</span>
+              </li>
+              <li>
+                <span class="fact-k">比赛引擎</span>
+                <span class="fact-v">90 Hz 固定步长 · 22 名 AI 球员 · 马格努斯效应 · 越位/红黄牌</span>
+              </li>
+              <li>
+                <span class="fact-k">视角</span>
+                <span class="fact-v">3D 转播 / 战术 / 自由 + 2D 全场 / 跟随，1×–8× 与暂停</span>
+              </li>
+              <li>
+                <span class="fact-k">自测</span>
+                <span class="fact-v">34/34 单元测试 · 216 项端到端检查 · 场均 2.47 球</span>
+              </li>
+            </ul>
+
+            <div class="controls" aria-label="操作说明">
+              <span class="controls-label">操作</span>
+              <kbd>Space</kbd> 暂停/继续
+              <kbd>1</kbd>–<kbd>4</kbd> 速度
+              底部切换视角与战术
+              <kbd>Esc</kbd> 关闭浮层
+            </div>
+
+            <div class="exp-actions">
+              <a class="btn btn-accent" href="https://look-what-models-do.github.io/touchline/" target="_blank" rel="noopener">
+                在线试玩
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/look-what-models-do/touchline" target="_blank" rel="noopener">
+                查看源码
+              </a>
+            </div>
+          </div>
+
+          <div class="exp-visual">
+            <div class="gallery" data-gallery>
+              <div class="gallery-frame">
+                <img class="gallery-img" src="touchline-shots/live-3d.jpg" alt="TOUCHLINE 3D 转播比赛画面" width="1440" height="900" data-gallery-main>
+                <button class="gallery-expand" type="button" data-lightbox-open aria-label="放大查看截图">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </button>
+                <span class="gallery-badge">3D 转播 · 上海远洋 vs 南京金陵</span>
+              </div>
+              <div class="gallery-thumbs" role="tablist" aria-label="TOUCHLINE 截图">
+                <button class="gallery-thumb is-active" type="button" role="tab" aria-selected="true" data-src="touchline-shots/live-3d.jpg" data-alt="TOUCHLINE 3D 转播比赛画面" data-caption="3D 转播 · 90 Hz 实时物理比赛">
+                  <img src="touchline-shots/live-3d.jpg" alt="" loading="lazy">
+                  <span>3D 转播</span>
+                </button>
+                <button class="gallery-thumb" type="button" role="tab" aria-selected="false" data-src="touchline-shots/live-2d.jpg" data-alt="TOUCHLINE 2D 战术板" data-caption="2D 战术板 · 实时跑位与阵型">
+                  <img src="touchline-shots/live-2d.jpg" alt="" loading="lazy">
+                  <span>2D 战术板</span>
+                </button>
+                <button class="gallery-thumb" type="button" role="tab" aria-selected="false" data-src="touchline-shots/dashboard.jpg" data-alt="TOUCHLINE 俱乐部总览" data-caption="俱乐部总览 · 赛程、排名、董事会与看台">
+                  <img src="touchline-shots/dashboard.jpg" alt="" loading="lazy">
+                  <span>俱乐部总览</span>
+                </button>
+                <button class="gallery-thumb" type="button" role="tab" aria-selected="false" data-src="touchline-shots/tactics.jpg" data-alt="TOUCHLINE 战术与首发" data-caption="战术与首发 · 6 套阵型与替补席">
+                  <img src="touchline-shots/tactics.jpg" alt="" loading="lazy">
+                  <span>战术与首发</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ RULES ============ -->
+    <section class="section section--rules" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2 class="section-title" id="rules-title">这里的规则</h2>
+          </div>
+          <p class="section-sub">衡量的是模型在「一句话需求」下，直接能做出什么。</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card reveal" style="--d:.05s">
+            <span class="rule-num">01</span>
+            <h3>用原话提问</h3>
+            <p>prompt 是<strong>第一次给出去的原文</strong>，没有事后改写，也没有补充需求或反复纠正。</p>
+            <div class="rule-art rule-art--prompt" aria-hidden="true">
+              <span class="rule-art-tag">PROMPT</span>
+              <code>整一个纯html网页，类似地平线的开放地图 3D赛车游戏……</code>
+            </div>
+          </article>
+          <article class="rule-card reveal" style="--d:.12s">
+            <span class="rule-num">02</span>
+            <h3>产物原样输出</h3>
+            <p>代码一行没改、参数一个没调。完整工程实验只在托管部署时做必要配置，并如实标注。</p>
+            <div class="rule-art rule-art--diff" aria-hidden="true">
+              <span class="rule-art-tag">HUMAN EDITS</span>
+              <code><span class="diff-del">— 核心逻辑修改</span><br><span class="diff-del">— 参数调优</span><br><span class="diff-ok">+ 仅托管部署配置</span></code>
+            </div>
+          </article>
+          <article class="rule-card reveal" style="--d:.19s">
+            <span class="rule-num">03</span>
+            <h3>打开就能玩</h3>
+            <p>所有产物都是纯静态站点，直接由 GitHub Pages 托管。01 是单文件，双击 <code>index.html</code> 也能玩。</p>
+            <div class="rule-art rule-art--url" aria-hidden="true">
+              <span class="rule-art-tag">DEPLOY</span>
+              <code><span class="url-muted">https://</span>look-what-models-do.github.io<span class="url-accent">/&lt;slug&gt;/</span></code>
+            </div>
+          </article>
+        </div>
+
+        <div class="next-cta reveal">
+          <div class="next-cta-copy">
+            <p class="eyebrow">NEXT EXPERIMENT</p>
+            <h3>正在准备下一个实验？</h3>
+            <p>单文件产物直接新建 <code>&lt;slug&gt;/index.html</code>；需要构建的工程单开一个仓库并在 Pages 部署。在实验列表里加一行，提 PR 即可。</p>
+          </div>
+          <div class="next-cta-actions">
+            <a class="btn btn-primary" href="https://github.com/look-what-models-do/look-what-models-do.github.io" target="_blank" rel="noopener">
+              前往仓库
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/look-what-models-do/look-what-models-do.github.io/pulls" target="_blank" rel="noopener">查看 PR</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">LW<span>/</span>MD</span>
+        <p>look what models do — 一句话 prompt，看模型能做出什么。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#exp-01">HORIZON DRIVE</a>
+        <a href="#exp-02">TOUCHLINE</a>
+        <a href="#rules">规则</a>
+        <a href="https://github.com/look-what-models-do" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="footer-note">所有实验产物均由模型原样生成 · 纯静态托管于 GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="截图大图预览">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭预览">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="上一张">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img src="" alt="" id="lightbox-img">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="下一张">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
